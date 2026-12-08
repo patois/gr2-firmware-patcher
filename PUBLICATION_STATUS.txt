@@ -1,0 +1,65 @@
+GR-2 conversions: publication preparation, 2026-12-08
+====================================================
+
+Projects remain separate: firmware patcher/boot hook, graphical launcher,
+Surge XT, SunVox, Little Piggy Tracker, SooperLooper and PaulXStretch.
+No publication or remote push has been performed.
+
+Each app project provides build-container.sh, a Debian ARM64 Dockerfile,
+build.sh for a separate native build machine, version/ref/archive selection,
+verified packaging, a standalone installer and source-only export tooling.
+Upstream application files belong only in generated build/ and dist/ outputs;
+source-only exports select integration source, tests and build recipes.
+
+Tested input versions, commits and hashes live in each upstream.json. These
+are defaults and provenance, not acceptance whitelists. Structural source
+patches and bundle checks still reject incompatible or unsafe inputs.
+
+Physical acceptance is ongoing. SunVox display/touch/cursor, example audio,
+Master/Phones and return-to-launcher gesture have been owner-confirmed.
+Surge's cursor fix, audio at 48kHz, Master/Phones and native Quit are
+confirmed. Fresh-start defaults and settings persistence have been corrected;
+its PLAY+PRESET return and process cleanup are confirmed. SooperLooper display, touch,
+Load/Cancel, audible loop, Master/Phones, fader, PLAY and return-to-launcher
+are owner-confirmed; recording/overdub/WAV save and reload also passed with
+a digital test source on the physical CM4. Analog input quality is pending.
+Little Piggy Tracker display, touch, audio and all controls are owner-confirmed;
+its PLAY+PRESET return and process cleanup are confirmed. PaulXStretch
+display, touch/pointer, audio, Master/Phones, fader seek, stretch amount and
+FFT-size controls, PLAY+PRESET return and process cleanup are owner-confirmed.
+Current details and outstanding checks are in each project's VALIDATION.txt.
+
+All five public Docker build recipes have produced verified app bundles.
+The app projects' automated suites passed 120 tests in total. The launcher
+suite passed all 47 tests on the physical instrument's Linux environment.
+Source-only firmware-tool checks passed there too (26 passed, 20 optional
+vendor-fixture tests skipped); full local checks with vendor fixtures passed
+all 46 tests. These checks do not replace the remaining physical acceptance.
+
+The original patched firmware remains installed. App testing and installation
+use writable internal storage; firmware/engine/startup files are preserved.
+Do not treat successful host tests or bundle installation as full hardware
+acceptance, and do not mark untested paths as passed in release documentation.
+
+Physical GTK Load failure in SooperLooper was corrected by bundling GUI data
+and loaders. The owner confirmed Load/Cancel remains stable after the fix.
+Volume/transport/return checks passed, including child-process cleanup.
+Other apps are being revisited with explicit owner confirmation before switching.
+
+FIXED: an intermittent launcher ADC snapshot failure prevented one Paul
+launch and safely fell through to stock synth. Combined I2C register reads
+passed 2,000 physical register checks and 200 ADC session cycles; three
+successive Paul starts and native quits through the production launcher
+passed after the fix. Original firmware and saved boot configuration remain
+unchanged. Remaining acceptance checks are listed per project.
+
+The owner also confirmed SHIFT+PLAY+PRESET recovery from PaulXStretch into
+stock synth after the launcher fix. App/display/launcher processes closed;
+ursengine is running. Source-only review archives and hash manifests are in
+the separate gr2-publication-review directory; nothing has been published.
+
+ACCEPTED LIMITATION: power-button shutdown is handled by the stock synth.
+For the initial release, select Original Synth or use SHIFT+PLAY+PRESET from
+an app before powering down normally. The owner accepted this workflow;
+direct launcher shutdown is deferred. Stock GPIO, LED and halt paths are
+recorded in analysis/power-button.txt for that future enhancement.

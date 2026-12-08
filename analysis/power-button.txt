@@ -1,0 +1,81 @@
+GR-2 stock power-button and shutdown path — IDA investigation, 2026-12-08
+======================================================================
+
+Scope and provenance
+--------------------
+Analyzed the GR-2 1.8.4 unpacked engine with IDA MCP, using the existing
+ursengine-184 database. The unrelated ursengine.unpacked target was not used.
+Packed firmware engine SHA256:
+0be6f93707e8ce0e18837732a2795dafc8c8df395d169dc5e04623b7eb6297a4
+Unpacked analysis input SHA256:
+65a1fa562249428050c1bf2733645e2f5820d0a21cf946c49bffff840955bf74
+Versions, hashes and addresses identify the inspected sample; they must not
+become firmware-version acceptance checks or runtime address dependencies.
+
+Observed stock behavior
+-----------------------
+The power button is separate from the panel's SPI button bitmap. The GUI
+polls /sys/class/gpio/gpio518/value in this build. Zero is pressed; one is
+released. Its initialization exports that GPIO if necessary and writes 'in'
+to the direction file. GPIO6 is identified as the physical power input in the
+existing GR-2 platform notes. Verify the controller/base mapping on the actual
+unit before implementing; do not assume global sysfs number 518 is universal.
+
+IDA locations: GPIO number constant 0x536f80; value path format 0x543112;
+direction format 0x543185; GUI frontend 0x3959ac; frame loop 0x39b650.
+The frame loop contains the native hold/countdown, cancellation, unsaved-work
+confirmation and optional project-save paths. Text includes 'Hold to shutdown!'
+and 'All unsaved progress will be lost!'. An exact hold duration is not claimed
+here: the countdown is tied to GUI state and display refresh rate.
+
+After GUI preparation, command 39 requests shutdown; command 40 requests reboot.
+Both cases in the engine dispatcher at 0x1b917c call helper 0x1dfd0c, and set
+an engine stop flag. The dispatcher was checked in IDA disassembly; full-function
+decompilation exceeded size/time limits. Smaller helper functions decompile.
+
+Shutdown helper 0x1dfd0c queues the panel's command 7. The panel thread at
+0x373234 handles that by selecting mode 3, with its counter set to zero.
+Panel worker 0x3743c0 mode 3 sets logical output words to 0xffffffffffffffff.
+SPI helper 0x3754ec receives the complement and transmits an eight-byte word:
+for the all-on logical state, the wire frame is eight zero bytes. This is a
+stock-derived all-on pattern, not a guessed mapping of individual LEDs.
+
+The GUI returns shutdown result 2 to application entry 0x66568. Entry waits
+100ms and calls the normal process-exit wrapper with status 5. The inspected
+runrs supervisor responds to engine exit 5 with 'halt', then exits. The 100ms
+wait is not proof that storage or Linux shutdown has completed.
+
+Owner reports all LEDs light during shutdown and go dark at final halt.
+Static analysis establishes the all-on state. The precise final extinction
+mechanism and timing still need observation on the physical instrument.
+Do not clear LEDs early or use a timer to suggest shutdown has completed.
+
+Launcher implementation implications
+------------------------------------
+Power monitoring belongs in the existing launcher hardware supervisor so it
+covers both menu and supervised apps, and ends when stock takes over. Discover
+the correct GPIO controller/offset, debounce and require a deliberate hold;
+ignore a button held when the launcher first acquires hardware until released.
+Do not drive the power input or add a competing panel reader.
+
+A confirmed request should stop app processes, release audio/input resources,
+latch the stock all-on LED state, and request orderly OS halt. Keep that state
+through service teardown; ordinary panel cleanup must not clear it prematurely.
+The successful shutdown path must not fall through into ursengine. The existing
+boot hook propagates SIGTERM/SIGINT as 143/130, and runrs suppresses fallback for
+those service-stop statuses. A launcher must keep supervision alive while an
+accepted halt request waits for PID1 to stop the service; merely exiting with
+status 5 would currently fall through to stock, not shut down.
+
+If the halt request fails, report it and remain usable rather than displaying
+shutdown completion. No firmware patch or launcher power implementation was
+made during this investigation. Physical shutdown, LED extinction, and next
+power-on behavior remain required tests after the instrument reconnects.
+
+Accepted scope decision, 2026-12-08
+----------------------------------
+The owner chose to retain stock-synth shutdown for the initial release.
+Select Original Synth in the menu, or hold SHIFT+PLAY+PRESET for three seconds
+from an app, then use the stock power button. Direct launcher shutdown is a
+future enhancement; this investigation does not authorize or require shipping
+an untested power implementation. No runtime changes implement direct shutdown.

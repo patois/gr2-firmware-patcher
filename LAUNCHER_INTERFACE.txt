@@ -1,0 +1,110 @@
+External GR-2 launcher interface 1
+==================================
+
+Implemented boot boundary
+--------------------------
+The firmware project installs /usr/local/libexec/gr2-boot-hook.py and invokes
+it once from runrs, immediately before the vendor engine restart loop.
+It uses /usr/bin/python3 -I; if Python/the hook is missing or fails normally,
+the shell continues into stock. SIGINT/SIGTERM service-stop codes propagate
+instead of accidentally starting the engine during a service stop.
+No launcher/menu, application or new library is embedded in the update.
+
+The independent launcher project supplies gr2-launcher/launch.sh and its own
+runtime files. The hook runs /bin/bash launch.sh with that directory as cwd,
+stdin disconnected, and a separate child process group. It never sources the
+script or forwards its exit code into the vendor engine's return-code map.
+The two projects do not import each other's source files at runtime.
+
+Storage and priority
+---------------------
+For up to two seconds the hook looks for genuinely mounted USB block storage
+under /media. It checks kernel USB ancestry via /sys/dev/block, not /dev/sd*
+names. Mount paths with spaces are supported. Among available USB candidates:
+
+- gr2-launcher/disabled on any candidate USB mount requests stock immediately.
+- Otherwise a gr2-launcher/launch.sh is selected, ordered lexically by mount
+  path if more than one exists. The chosen path is logged.
+- A mounted USB drive without a launch.sh or disabled marker is ignored.
+
+If no USB launcher appeared by the discovery deadline, try
+/media/internal/gr2-launcher/launch.sh, but only when /media/internal is an
+actual local block-backed data mount. Its disabled marker bypasses internal.
+No launcher means stock. Symlinked launcher directories/entry points escaping
+their mounted storage/directory are refused. Hot-plugging after selection does
+not replace an already-running launcher.
+
+After selecting a launcher, failure goes directly to stock, not to the other
+launcher. This lets a recovery USB override a broken internal installation.
+Any prepared latest_gr2_fw.zip or gr2_fw_*.zip/.tce at the internal data root
+bypasses both launchers, allowing the vendor installation cycle to proceed.
+
+Readiness and health protocol
+-----------------------------
+The hook passes these environment variables:
+  GR2_BOOT_PROTOCOL=1
+  GR2_BOOT_STATUS_FD=<inherited writable pipe descriptor>
+  GR2_LAUNCHER_DIR=<absolute selected directory>
+  GR2_BOOT_RETURN=ursengine
+
+The launcher writes ASCII lines to GR2_BOOT_STATUS_FD, not stdout:
+  READY\n  -- once its menu or supervised application session is usable
+  PING\n   -- periodically, at least every ten seconds after READY
+
+READY must arrive within fifteen seconds. Normal exit before READY is also
+valid: it means skip the menu and continue to stock. The launcher must keep
+the descriptor open throughout its lifetime, including while its selected
+application is running. It should not pass this descriptor to applications.
+Write each short message in one operation. Output and errors can use ordinary
+stdout/stderr and are captured by the vendor systemd service's journal.
+
+After READY there is no total lifetime limit. Health messages must reflect
+actual menu/session progress; an unconditional heartbeat thread cannot detect
+a frozen UI. The launcher project must monitor its UI/input/app children and
+request shutdown appropriately. The launcher may reopen its menu after a
+normal app exit; it keeps supervising that same boot session.
+
+Handoff to an application and then the original synth
+----------------------------------------------------
+The launcher starts its chosen application, waits for it and cleans up its
+process tree and input devices. A normal Quit reopens the launcher menu,
+without the initial boot countdown. A failed app or the SHIFT+PLAY+PRESET emergency gesture
+ends the custom session. Selecting Original GR-2 also exits the launcher. The boot hook returns and the existing runrs loop
+starts ursengine. Subsequent engine respawns do not reopen the launcher.
+
+The graphical launcher implements held PLAY+PRESET to terminate an app and
+return to its menu, and SHIFT+PLAY+PRESET to terminate it and return to stock.
+Both use one coordinated panel owner, request termination and escalate if
+necessary before cleanup. App-native Quit also returns to the launcher menu. The boot hook does not
+read physical controls or implement these gestures itself. The launcher
+exits before ursengine starts, so these gestures do not run in the stock synth.
+
+On missing readiness/heartbeat, invalid protocol, or entry-process exit, the
+hook sends SIGTERM to remaining session processes, allows two seconds for
+cleanup, then sends SIGKILL with a one-second collection window. Applications
+must not daemonize, call setsid, or create independent persistent services;
+those would escape the owned process group. Ordinary return codes, including
+4 or 5, are diagnostic only and never request reboot or halt.
+
+Hardware ownership
+-------------------
+The launcher project owns exclusive panel/display access and snapshot/restore
+of any hardware it changes. It must release the screen, touch grabs, GPIO/SPI/
+I2C and any audio state before returning or letting another application acquire
+them. Only one panel reader may run. Existing ScummVM/GrainBrick session scripts
+must be integrated explicitly: their normal stop/restart-rs.service behavior
+cannot be used unchanged inside a child of rs.service.
+
+The firmware hook does not touch hardware registers, ALSA settings or overlays.
+TERM offers a cleanup opportunity; SIGKILL cannot run Python finally blocks.
+The future launcher must keep hardware ownership/restoration in a supervising
+process independent of the GUI or app that might crash. Actual forced-crash
+restoration and display handoff require physical testing before claiming a
+fully hardware-validated launcher. The hook alone cannot guarantee recovery
+from arbitrary root code, uninterruptible kernel/device I/O or detached services.
+
+Independent maintenance
+------------------------
+Replacing the external launcher directory requires no firmware rebuild.
+Interface 1 is unrelated to firmware version: firmware admission uses model
+and startup-layout heuristics, never release-number/hash allowlists.

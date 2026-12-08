@@ -1,0 +1,166 @@
+GR-2 update process: static IDA MCP investigation, 2026-12-07
+
+Scope and identity
+------------------
+Inspected the existing IDA databases without explicitly editing or saving them.
+No device connection, installation, firmware patch, or firmware execution.
+
+OUT OF SCOPE / GR-MEGA COMPARISON ONLY (model clarified by owner):
+ursengine.unpacked.elf
+SHA-256: 602627c315f56a5234d66457a63106edd91b8e199105581f9aab3ef2330aa411
+The old IDB's stored SHA-256 matches the local ELF. Its version was not established here.
+Do not use it as evidence for GR-2 startup or updater behavior. Previously
+decompiled other-model comparisons are excluded from the public source project.
+
+Newer ELF: ursengine-184.unpacked.elf
+SHA-256: 65a1fa562249428050c1bf2733645e2f5820d0a21cf946c49bffff840955bf74
+The 184 IDB's stored input SHA-256 matches that file. Addresses below are
+virtual addresses in this unpacked image, not offsets in the packed engine.
+This establishes the unpacked file/IDB identity, not an independently proven
+byte-for-byte unpacking relationship to the packed update supplied here.
+
+Main finding
+------------
+The engine explicitly disables overlayfs for updating and enables it after
+installation. Therefore installing a boot hook through the vendor firmware
+update path is intended to make it persistent. Ordinary live edits in a
+volatile overlay and installation during the vendor update are different cases.
+It is not accurate to describe the full process as only remounting an active
+overlay rw then ro: raspi-config changes the boot configuration and the engine
+requests reboots. The implementation of raspi-config itself and actual device
+mount state are outside these update archives and were not inspected.
+
+1. Select and stage an update (184)
+---------------------------------
+0x52C6C searches/prepares firmware, stages it to internal storage, runs
+raspi-config nonint disable_overlayfs, then requests a reboot.
+Exact command components were read at 0x7DE64F (12 bytes), 0x7DE65B (6), and
+0x7DE661 (17), and correlated with command construction at 0x53234..0x53274.
+The engine command dispatcher reaches this path at 0x1C5CD8 (case 43).
+Other preparation branches in the large dispatcher also construct the same
+disable_overlayfs command, e.g. 0x1C792C..0x1C7970.
+
+0x576DC checks /media/internal/latest_gr2_fw.zip first. If that path does not
+stat successfully, it enumerates /media/internal for suitable regular files,
+including .zip and .tce extension cases, checking the gr2_fw_ prefix through
+0x57B18. This is the prepared-update lookup, not the USB discovery algorithm.
+
+0x56878 is the broader candidate search; 0x2F1648 enumerates mounted storage
+through /proc/mounts, and 0x572BC implements an online latest_gr2_fw.zip source.
+These are not proof that any specific removable drive is mounted before runrs.
+The exact USB boot timing and source ordering for a new launcher remain to be
+measured on the device.
+
+2. Detect a staged update on the next engine start (184)
+------------------------------------------------------
+The GUI frontend calls 0x576DC at 0x3979A4. On finding a prepared update, its
+queueing branch at 0x397B3C..0x397C40 emits command 37. The engine command
+dispatcher handles case 37 at 0x1C5CE0 by calling entry 0x523A4.
+
+Important IDA limitation: 0x523A4 is incorrectly included after an allocator
+routine starting at 0x5233C. Decompiling 0x5233C only shows the allocator and
+omits the update wrapper. The wrapper was traced using assembly, saved in
+ida-184-update-evidence.asm. No function boundary was changed.
+
+3. Unpack, validate, and install (184)
+------------------------------------
+The wrapper calls installer 0x2F2924 at 0x52554.
+The installer checks supported Raspberry Pi models/revisions, validates the
+filename/version, and has a minimum-version check. The special basename
+latest_gr2_fw.zip has its own version handling. The exact version policy must
+be reproduced separately before the patching tool renames an update.
+
+Helper 0x2A3098 prepares /tmp/fw, copies/unzips the selected archive with
+unzip <copied-zip> -d /tmp/fw, and locates its .tgz payload.
+The installer runs bash -c with the formatted command
+tar xvf /tmp/fw/*.tgz -C /tmp/fw.
+
+It explicitly runs mount -o rw,remount /boot/firmware at
+0x2F358C..0x2F35E4. No separate root remount was established in this 184
+installer; disabling overlayfs and rebooting are the root-write preparation.
+
+Observed destinations:
+  current relative ursengine -> ursengine.old (rename when present)
+  /tmp/fw/ursengine          -> /home/gr2/ursengine
+  /tmp/fw/runrs              -> /home/gr2/runrs
+  /tmp/fw/config/root        -> /root
+  /tmp/fw/config/etc         -> /etc
+  /tmp/fw/config/boot        -> /boot
+  /tmp/fw/config/usr         -> /usr
+
+The /home/gr2 prefix is a pointer/length descriptor at 0x9ED548 referencing
+0x7DE493 (9 bytes). File-copy calls are at 0x2F3994 and 0x2F3A90.
+Recursive tree-copy calls: 0x2F3E38, 0x2F3EA4, 0x2F4148, 0x2F4224.
+The boot tree contains firmware/config.txt and firmware/cmdline.txt, so its
+destination /boot places those files under /boot/firmware.
+
+Boot config backup copies also exist:
+  /boot/config.txt          -> /boot/config.txt.org
+  /boot/firmware/config.txt -> /boot/firmware/config.txt.org
+Calls: 0x2F3F4C and 0x2F3F6C. Some conditional branches rewrite PARTUUID/root
+references in /etc/fstab and /boot/cmdline.txt. Those branches must not be
+mistaken for a requirement to rewrite these files in our patching tool.
+
+The installer then invokes systemctl daemon-reload (0x2F43FC..0x2F441C)
+and sync (0x2F44F0..0x2F44FC).
+
+4. Finish and restore normal boot (184)
+---------------------------------------
+After successful installation, the wrapper removes the prepared source archive
+(unlink helper call at 0x52630/0x526F0), displays the readonly-reboot message,
+waits two seconds, then constructs and executes:
+  raspi-config nonint enable_overlayfs
+Construction: 0x52884..0x528C8; enable_overlayfs bytes: 0x5358B0, length 16.
+It requests reboot through engine control state and GUI command 48. The vendor
+runrs maps engine exit 4 to reboot. The effect of raspi-config and the final
+mount state are inferred from the command contract, not observed on hardware.
+
+5. Out-of-scope GR-MEGA comparison: incompatible layout warning only
+------------------------------------------------------------------
+0xC6518 wraps the older installer 0xC6C50. It too removes the prepared archive,
+waits, and conditionally runs raspi-config nonint enable_overlayfs at
+0xC68A8..0xC68E8. Disable command construction occurs in preparation paths
+0xC4DC4, 0xC5260, and 0xC5730.
+The GR-MEGA installer contains explicit root and /boot rw remount commands and
+a /boot ro remount, unlike the focused 184 installer path above. Its embedded
+destinations differ from the GR-2 engine and startup paths. It uses
+latest_grmega_fw.zip. These are other-model compatibility warnings; they are
+not GR-2 evidence. Reject this model rather than adapting the GR-2 patcher to it.
+
+Firmware identity gate
+----------------------
+check_firmware.py uses version-independent heuristics: the primary USB gadget
+script identifies GR-2, the engine has an ARM64 ELF header, rs.service launches
+runrs as root in /home/gr2, and runrs selects ursengine with the expected
+restart-loop anchor. Explicit GR-MEGA archive names and incompatible layouts
+are refused. configall-pi5.sh is intentionally not a model veto: that GR-MEGA
+companion script also ships in the supplied genuine GR-2 updates.
+There are no version or engine/script hash allowlists. Reported hashes are an
+audit manifest only, never acceptance criteria. These heuristics cannot prove
+the model of a deliberately disguised ARM64 executable or authenticate the
+manufacturer. Archive structure is also checked; nothing is extracted or run.
+No binary patching or update installation is performed.
+
+Implications for the launcher and future patcher
+------------------------------------------------
+The runrs hook before the engine respawn loop remains a suitable anchor.
+Install a small, fixed dispatcher via the update, then keep user payloads on
+/media/internal or an actually mounted USB filesystem. USB override, internal
+fallback, then vendor engine is a reasonable policy, but it is a new policy,
+not an existing vendor behavior established by this investigation.
+
+The custom hook should avoid running user payloads while a prepared firmware
+update is pending, so experiments do not interfere with the vendor transition.
+It needs a bounded wait/launch budget, independent child execution, and a
+persistent disable/recovery mechanism. Do not rely on arbitrary /media/*
+directories representing mounts, or on /dev/sd* alone identifying removable
+storage. The hook must preserve the vendor engine return-code loop.
+
+A future tool should preserve vendor boot files, engine, archive layout,
+ownership/modes and untouched member bytes; verify its limited changes after
+reopening the built archive; reject unsupported launchers and duplicate/unsafe
+members; and test absent media, USB override, internal fallback, payload errors,
+and hangs. No locally rebuilt archive is yet a hardware-verified update.
+
+The updater behavior described above is based on the recorded IDA control-flow
+trace. The physical installation and launcher checks are recorded separately.

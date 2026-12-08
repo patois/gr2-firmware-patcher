@@ -1,0 +1,12 @@
+build/
+dist/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.zip
+*.tgz
+*.tar
+*.tar.gz
+gr2_fw_*/
+*.i64
+*.idb
