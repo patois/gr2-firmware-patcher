@@ -3,8 +3,8 @@ GR-2 firmware patcher and boot hook
 
 This project owns firmware inspection, update repacking, the small persistent
 boot hook, and supervision of an optional external launcher. The graphical
-launcher is a separate project at ../gr2-launcher; its source and runtime are
-not bundled into firmware updates by this project.
+launcher is the separate gr2-launcher project; its source and runtime are not
+bundled into firmware updates by this project.
 
 Responsibilities
 ----------------
@@ -23,8 +23,9 @@ an interface revision does not impose a GR-2 firmware version requirement.
 Current implementation
 ----------------------
 The read-only checker, boot-hook supervisor and verified update repacker are
-implemented. The separate graphical launcher is implemented in ../gr2-launcher. Original
-vendor archives and the extracted firmware tree are never overwritten.
+implemented. The graphical launcher is implemented in the separate gr2-launcher
+project. Original vendor archives and the extracted firmware tree are never
+overwritten.
 
 Inspect an update:
   python3 check_firmware.py gr2_fw_1.8.4-b214c0dd.zip
