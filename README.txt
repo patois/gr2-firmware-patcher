@@ -8,6 +8,26 @@ endorsed by, or supported by Tasty Chips. For installation help, bug reports,
 and support, please contact this project’s maintainers rather than Tasty Chips.
 Use it at your own risk.
 
+Host requirements for building
+------------------------------
+
+- Linux or macOS with Python 3.11+ (standard library only), Bash available
+  on PATH, and normal Unix process/signal support for the supervision tests.
+  An ARM64 host, compiler, cross compiler, Docker and pip packages are not
+  needed: the vendor engine is preserved rather than recompiled.
+
+- An original GR-2 firmware update obtained separately from Tasty Chips,
+  in the supported ZIP, .tgz or .tar layout described below. Keep the original
+  input unchanged; the patcher writes a separate modified update.
+
+- A writable output directory and temporary-file storage, with enough disk
+  and memory for compressed and unpacked copies of the input. Archive checking
+  and repacking read firmware data into memory; requirements scale with input
+  size. Root access and a connected instrument are not needed to patch.
+
+- No network access is required after obtaining the source and firmware input.
+  Run the Python checks below before using a generated update.
+
 This project owns firmware inspection, update repacking, the small persistent
 boot hook, and supervision of an optional external launcher. The graphical
 launcher is the separate gr2-launcher project; its source and runtime are not
