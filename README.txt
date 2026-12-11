@@ -1,6 +1,13 @@
 GR-2 firmware patcher and boot hook
 ==================================
 
+Unofficial software — not supported by Tasty Chips
+
+This software is an independent community project. It is not affiliated with,
+endorsed by, or supported by Tasty Chips. For installation help, bug reports,
+and support, please contact this project’s maintainers rather than Tasty Chips.
+Use it at your own risk.
+
 This project owns firmware inspection, update repacking, the small persistent
 boot hook, and supervision of an optional external launcher. The graphical
 launcher is the separate gr2-launcher project; its source and runtime are not
