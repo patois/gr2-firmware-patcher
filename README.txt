@@ -54,6 +54,61 @@ implemented. The graphical launcher is implemented in the separate gr2-launcher
 project. Original vendor archives and the extracted firmware tree are never
 overwritten.
 
+How it works and boot order
+---------------------------
+On your computer, patch_firmware.py checks the original update's model and
+startup layout, inserts a call into runrs just before its engine restart loop,
+and adds boot/gr2-boot-hook.py to the update as
+config/usr/local/libexec/gr2-boot-hook.py. It then repacks and verifies a new
+update ZIP. It does not install the update or connect to the GR-2; install the
+generated ZIP through the instrument's normal firmware-update procedure.
+
+Once installed, the effect is a persistent opportunity to run an external
+launcher before the original synth starts. The vendor synth executable,
+systemd service, boot configuration and engine restart logic are preserved.
+The patch does not embed a launcher or applications, or change hardware/audio
+settings itself. The external launcher supplies its own menu and applications;
+you can replace its files without rebuilding the firmware.
+
+The startup chain is:
+
+  rs.service
+    -> /bin/bash /home/gr2/runrs (vendor startup script)
+    -> /usr/bin/python3 -I /usr/local/libexec/gr2-boot-hook.py
+    -> /bin/bash <selected storage>/gr2-launcher/launch.sh (if found)
+    -> back to runrs, then /home/gr2/ursengine (original synth)
+
+The hook runs once per runrs invocation, before the restart loop. A healthy
+launcher can remain running with its applications; the stock synth starts
+after that launcher session ends. Subsequent stock-engine restarts stay in
+the vendor loop and do not reopen the launcher.
+
+Selection and execution follow this order:
+
+1. If a prepared firmware update exists at the internal data root
+   (/media/internal/latest_gr2_fw.zip or gr2_fw_*.zip/.tce), skip custom startup
+   and continue to the stock engine so its updater can proceed.
+2. Look for gr2-launcher/launch.sh at the root of genuinely mounted USB storage
+   under /media, allowing up to two seconds for discovery. A
+   gr2-launcher/disabled marker on any discovered USB drive bypasses all
+   launchers, including the internal one. Otherwise, select the first available
+   USB launcher in lexical mount-path order. Drives without either file are
+   ignored; this hook does not mount drives itself.
+3. If no USB launcher was found by the deadline, try
+   /media/internal/gr2-launcher/launch.sh on the mounted internal data storage.
+   /media/internal/gr2-launcher/disabled bypasses this internal launcher.
+4. If neither location supplies a launcher, continue to the original synth.
+
+Only one launch.sh is executed. A failing USB launcher goes directly to stock;
+it does not fall back to the internal launcher. The hook runs launch.sh in its
+own directory as a supervised child, rather than sourcing it into runrs.
+It requires readiness within 15 seconds and ongoing health messages within
+each 10-second window. Exit, startup failure or a health/protocol failure
+triggers session-process cleanup and return to stock. Missing Python or a
+missing hook also lets runrs continue to stock. A service-stop signal instead
+stops startup without launching the synth. See LAUNCHER_INTERFACE.txt for the
+complete launcher contract and recovery details.
+
 Inspect an update:
   python3 check_firmware.py gr2_fw_1.8.4-b214c0dd.zip
 
