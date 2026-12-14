@@ -1,5 +1,13 @@
 # Project instructions
 
+## Stock OS must remain read-only
+
+Never modify the stock OS by remounting its overlay, lower root filesystem or
+boot filesystem writable. Do not use `overlayroot-chroot` or an equivalent
+method to bypass this rule. Keep application changes and diagnostic artifacts
+in writable application/data storage. This restriction also applies while
+debugging or testing on the physical instrument.
+
 ## Shared GR-2 hardware reference
 
 Whenever development reveals reusable information about GR-2 internals, add it
