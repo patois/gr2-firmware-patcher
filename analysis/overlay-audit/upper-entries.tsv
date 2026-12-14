@@ -1,0 +1,224 @@
+path	type	relation_to_live_lower	upper_nlink	lower_nlink	mode	uid	gid	size_bytes	timestamp_differences	xattr_names	opaque	symlink_target
+/etc	directory	directory copy-up	3	98	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/etc/.pwd.lock	file	same data/target/type/mode/owner	1	1	0o600	0	0	0	ctime_ns	trusted.overlay.origin	false	-
+/etc/NetworkManager	directory	directory copy-up	3	7	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/etc/NetworkManager/system-connections	directory	directory copy-up	2	2	0o755	0	0	-	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/etc/NetworkManager/system-connections/usb-gadget.nmconnection	file	changed: sha256	1	1	0o600	0	0	212	mtime_ns,ctime_ns		false	-
+/etc/fstab	file	changed: sha256	1	1	0o644	0	0	763	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/etc/machine-id	file	same data/target/type/mode/owner	1	1	0o444	0	0	33	ctime_ns	trusted.overlay.origin	false	-
+/media	directory	directory copy-up	4	4	0o755	0	0	-	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/media/root-ro	directory	added	2	-	0o755	0	0	-	-		false	-
+/media/root-rw	directory	added	2	-	0o755	0	0	-	-		false	-
+/root	directory	directory copy-up	3	5	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache	directory	directory copy-up	3	4	0o700	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db	directory	directory copy-up	52	52	0o700	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/index	file	changed: sha256	1	1	0o644	0	0	1310728	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part0	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part0/mesa_cache.db	file	changed: sha256	1	1	0o644	0	0	24829	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part0/mesa_cache.idx	file	changed: sha256	1	1	0o644	0	0	1420	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part1	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part1/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part1/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part10	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part10/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part10/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part11	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part11/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part11/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part12	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part12/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part12/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part13	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part13/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part13/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part14	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part14/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part14/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part15	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part15/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part15/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part16	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part16/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part16/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part17	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part17/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part17/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part18	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part18/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part18/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part19	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part19/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part19/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part2	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part2/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part2/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part20	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part20/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part20/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part21	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part21/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part21/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part22	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part22/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part22/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part23	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part23/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part23/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part24	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part24/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part24/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part25	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part25/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part25/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part26	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part26/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part26/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part27	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part27/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part27/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part28	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part28/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part28/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part29	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part29/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part29/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part3	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part3/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part3/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part30	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part30/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part30/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part31	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part31/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part31/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part32	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part32/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part32/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part33	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part33/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part33/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part34	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part34/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part34/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part35	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part35/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part35/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part36	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part36/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part36/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part37	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part37/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part37/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part38	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part38/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part38/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part39	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part39/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part39/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part4	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part4/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part4/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part40	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part40/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part40/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part41	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part41/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part41/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part42	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part42/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part42/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part43	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part43/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part43/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part44	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part44/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part44/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part45	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part45/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part45/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part46	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part46/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part46/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part47	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part47/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part47/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part48	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part48/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part48/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part49	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part49/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part49/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part5	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part5/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part5/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part6	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part6/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part6/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part7	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part7/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part7/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part8	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part8/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part8/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part9	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part9/mesa_cache.db	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/root/.cache/mesa_shader_cache_db/part9/mesa_cache.idx	file	same data/target/type/mode/owner	1	1	0o644	0	0	20	ctime_ns	trusted.overlay.origin	false	-
+/tmp	directory	directory copy-up	9	7	0o1777	0	0	-	mtime_ns,ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/tmp/.ICE-unix	directory	directory copy-up	2	2	0o1777	0	0	-	mtime_ns,ctime_ns	trusted.overlay.opaque	true	-
+/tmp/.X11-unix	directory	directory copy-up	2	2	0o1777	0	0	-	mtime_ns,ctime_ns	trusted.overlay.opaque	true	-
+/tmp/.XIM-unix	directory	directory copy-up	2	2	0o1777	0	0	-	mtime_ns,ctime_ns	trusted.overlay.opaque	true	-
+/tmp/.font-unix	directory	directory copy-up	2	2	0o1777	0	0	-	mtime_ns,ctime_ns	trusted.overlay.opaque	true	-
+/tmp/blinkpipe	fifo	same data/target/type/mode/owner	1	1	0o666	0	0	0	mtime_ns,ctime_ns		false	-
+/tmp/grui_pipe	fifo	same data/target/type/mode/owner	1	1	0o666	0	0	0	mtime_ns,ctime_ns		false	-
+/tmp/systemd-private-<boot-id>-ModemManager.service-<suffix>	directory	added	3	-	0o700	0	0	-	-		false	-
+/tmp/systemd-private-<boot-id>-ModemManager.service-<suffix>/tmp	directory	added	2	-	0o1777	0	0	-	-		false	-
+/tmp/systemd-private-<boot-id>-systemd-logind.service-<suffix>	directory	added	3	-	0o700	0	0	-	-		false	-
+/tmp/systemd-private-<boot-id>-systemd-logind.service-<suffix>/tmp	directory	added	2	-	0o1777	0	0	-	-		false	-
+/tmp/systemd-private-<boot-id>-systemd-timesyncd.service-<suffix>	directory	added	3	-	0o700	0	0	-	-		false	-
+/tmp/systemd-private-<boot-id>-systemd-timesyncd.service-<suffix>/tmp	directory	added	2	-	0o1777	0	0	-	-		false	-
+/usr	directory	directory copy-up	3	11	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/usr/lib	directory	directory copy-up	3	56	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/usr/lib/aarch64-linux-gnu	directory	directory copy-up	2	40	0o755	0	0	-	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/usr/lib/aarch64-linux-gnu/libSDL2-2.0.so.0	symlink	same data/target/type/mode/owner	1	1	0o777	0	0	31	mtime_ns,ctime_ns		false	/usr/local/lib/libSDL2-2.0.so.0
+/var	directory	directory copy-up	6	11	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/cache	directory	directory copy-up	3	10	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/cache/samba	directory	directory copy-up	2	2	0o755	0	0	-	mtime_ns,ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/cache/samba/browse.dat	file	changed: sha256	1	1	0o644	0	0	154	mtime_ns,ctime_ns		false	-
+/var/cache/samba/smbprofile.tdb	file	same data/target/type/mode/owner	1	1	0o644	0	0	8888	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/lib	directory	directory copy-up	7	26	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/NetworkManager	directory	directory copy-up	2	2	0o700	0	0	-	mtime_ns,ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/NetworkManager/dnsmasq-usb0.leases	file	changed: sha256	1	1	0o644	0	0	67	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/lib/NetworkManager/seen-bssids	file	same data/target/type/mode/owner	1	1	0o644	0	0	0	mtime_ns,ctime_ns		false	-
+/var/lib/NetworkManager/timestamps	file	changed: sha256	1	1	0o644	0	0	109	mtime_ns,ctime_ns		false	-
+/var/lib/apt	directory	directory copy-up	2	5	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/apt/daily_lock	file	same data/target/type/mode/owner	1	1	0o644	0	0	0	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/lib/dpkg	directory	directory copy-up	2	7	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/dpkg/lock	file	same data/target/type/mode/owner	1	1	0o640	0	0	0	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/dpkg/lock-frontend	file	same data/target/type/mode/owner	1	1	0o640	0	0	0	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/samba	directory	directory copy-up	3	5	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/samba/account_policy.tdb	file	same data/target/type/mode/owner	1	1	0o600	0	0	421888	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/samba/group_mapping.tdb	file	same data/target/type/mode/owner	1	1	0o600	0	0	696	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/samba/private	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/samba/private/passdb.tdb	file	same data/target/type/mode/owner	1	1	0o600	0	0	421888	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/samba/private/secrets.tdb	file	same data/target/type/mode/owner	1	1	0o600	0	0	430080	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/samba/registry.tdb	file	same data/target/type/mode/owner	1	1	0o600	0	0	528384	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/samba/share_info.tdb	file	same data/target/type/mode/owner	1	1	0o600	0	0	421888	ctime_ns	trusted.overlay.origin	false	-
+/var/lib/systemd	directory	directory copy-up	4	13	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/systemd/random-seed	file	changed: sha256	1	1	0o600	0	0	32	mtime_ns,ctime_ns	trusted.overlay.origin;user.random-seed-creditable	false	-
+/var/lib/systemd/timers	directory	directory copy-up	2	2	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/systemd/timers/stamp-apt-daily-upgrade.timer	file	same data/target/type/mode/owner	1	1	0o644	0	0	0	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/lib/systemd/timesync	directory	directory copy-up	2	2	0o755	997	997	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/lib/systemd/timesync/clock	file	same data/target/type/mode/owner	1	1	0o644	997	997	0	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/log	directory	directory copy-up	4	7	0o755	0	0	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/log/journal	directory	directory copy-up	2	2	0o2755	0	999	-	ctime_ns	system.posix_acl_access;system.posix_acl_default;trusted.overlay.origin	false	-
+/var/log/samba	directory	directory copy-up	2	3	0o750	0	4	-	ctime_ns	trusted.overlay.impure;trusted.overlay.origin	false	-
+/var/log/samba/log.nmbd	file	changed: sha256	1	1	0o644	0	0	9851	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/log/samba/log.smbd	file	changed: sha256	1	1	0o644	0	0	1512	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/log/wtmp	file	changed: sha256	1	1	0o664	0	43	263200	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/tmp	directory	directory copy-up	5	2	0o1777	0	0	-	mtime_ns,ctime_ns	trusted.overlay.origin	false	-
+/var/tmp/systemd-private-<boot-id>-ModemManager.service-<suffix>	directory	added	3	-	0o700	0	0	-	-		false	-
+/var/tmp/systemd-private-<boot-id>-ModemManager.service-<suffix>/tmp	directory	added	2	-	0o1777	0	0	-	-		false	-
+/var/tmp/systemd-private-<boot-id>-systemd-logind.service-<suffix>	directory	added	3	-	0o700	0	0	-	-		false	-
+/var/tmp/systemd-private-<boot-id>-systemd-logind.service-<suffix>/tmp	directory	added	2	-	0o1777	0	0	-	-		false	-
+/var/tmp/systemd-private-<boot-id>-systemd-timesyncd.service-<suffix>	directory	added	3	-	0o700	0	0	-	-		false	-
+/var/tmp/systemd-private-<boot-id>-systemd-timesyncd.service-<suffix>/tmp	directory	added	2	-	0o1777	0	0	-	-		false	-

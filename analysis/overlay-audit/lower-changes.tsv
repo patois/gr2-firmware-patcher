@@ -1,0 +1,15 @@
+path	change	different_fields	type	image_size_bytes	live_lower_size_bytes	image_nlink	lower_nlink
+/etc/NetworkManager/system-connections/usb-gadget.nmconnection	changed	sha256	file	212	212	1	1
+/etc/fake-hwclock.data	changed	sha256	file	20	20	1	1
+/media	changed	nlink	directory	4096	4096	5	4
+/media/UBUNTU 26_0	removed	-	directory	4096	-	2	-
+/media/UBUNTU 26_0/.udevil-mount-point	removed	-	file	0	-	1	-
+/root/.cache/mesa_shader_cache_db/part0/mesa_cache.idx	changed	sha256	file	1028	1028	1	1
+/tmp/bla.txt	removed	-	file	96	-	1	-
+/usr/local	changed	nlink	directory	4096	4096	10	11
+/var/lib/NetworkManager/timestamps	changed	sha256	file	109	109	1	1
+/var/lib/alsa/asound.state	changed	sha256	file	7508	7508	1	1
+/var/lib/systemd/random-seed	changed	sha256	file	32	32	1	1
+/var/log/samba/log.nmbd	changed	sha256	file	7191	9096	1	1
+/var/log/samba/log.smbd	changed	sha256	file	1008	1344	1	1
+/var/log/wtmp	changed	sha256	file	259600	262400	1	1
