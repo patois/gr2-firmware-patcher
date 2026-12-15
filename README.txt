@@ -33,6 +33,14 @@ boot hook, and supervision of an optional external launcher. The graphical
 launcher is the separate gr2-launcher project; its source and runtime are not
 bundled into firmware updates by this project.
 
+Optional USB audio receive-stall workaround
+-----------------------------------------
+USB_AUDIO_FIX.md documents the measured driver failure, the narrowly scoped
+Python runtime workaround in tools/usb_audio_fix.py, its validation and its
+installer/removal commands. This optional maintenance component resides in
+writable launcher storage; it does not modify stock OS or firmware files.
+It is not automatically included in patched firmware updates.
+
 Responsibilities
 ----------------
 - Identify plausible GR-2 updates using model/layout heuristics, without

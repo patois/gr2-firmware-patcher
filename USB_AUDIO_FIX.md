@@ -1,0 +1,120 @@
+# USB audio receive stall: runtime workaround
+
+Status, 2026-12-15: root cause reproduced on the physical GR-2; runtime
+workaround implemented, installed and checked as described below. This
+maintenance component is separate from firmware repacking.
+
+## Cause and evidence
+
+The affected DWC2 driver masks the ISO OUT token recovery interrupt after
+initial synchronization. A late/missed completion can leave the audio receive
+endpoint disabled, with requests queued and no interrupt available to restart
+it. ALSA still reports RUNNING, no available frames and no input error or xrun.
+Networking and other audio paths can keep running.
+
+The measured combination is the BCM2711 controller, hardware ID `0x4f54280a`,
+kernel `6.6.78-v8-fastgoodix+`, DWC2 source version
+`567FA602C2C8FC44C206DD4`, with buffer DMA rather than descriptor DMA.
+Direct IDA MCP inspection of that module identified the synchronization-mask
+policy. No recovered vendor code or driver binary is distributed here.
+
+Physical measurements on 2026-12-15:
+
+- Delaying completion delivery by 6 ms reproduced a persistent receive stall.
+  The hardware and application frame counts stopped together, with two pending
+  requests and a disabled endpoint. Other application activity continued.
+- Enabling `DOEPMSK.OUTTKNEPDIS` (`0x0f` to `0x1f`) resumed reception without a
+  reconnect, PCM reopen, application restart or history clear: 95,664 frames
+  arrived over the next two seconds.
+- A separate natural stall occurred about 370 seconds into trace observation.
+  The final receive completion was followed by an empty `-ENODATA` completion;
+  feedback completions continued. The receive pointer stopped at 44,741,952.
+  The workaround resumed that same PCM immediately after installation.
+- With the workaround running, twenty 4/6/12/24 ms delayed-completion trials
+  recovered automatically. The slowest observed recovery after restoring
+  completion delivery was 53.54 ms, with no added playback underruns.
+- A physical startup fixture verified that the wrapper retains the launcher's
+  PID, inherited boot-status pipe and exit code, and that the worker does not
+  keep the status pipe open after launcher exit. This is not a full reboot test.
+- Receive/output assertions held throughout a subsequent 600-second loop:
+  the same capture PCM, no receive stall and no added output underrun. Its
+  final aggregate byte-for-byte file-preservation assertion failed; the
+  application's preferences were observed autosaving as FILE playback
+  advanced. This overall harness is not recorded as an all-checks pass.
+  A corrected separate 60-second comparison preserved non-playlist settings,
+  both saved recording hashes and launcher metadata, while allowing playlist
+  cursor fields to autosave normally. No old preference snapshot was restored.
+- After stopping and restarting the host test stream, the same PCM received
+  12,000 frames in a quarter second. The test generator was then stopped and
+  the isolated tracing instance removed. The recovery worker remains active.
+- All 54 source tests passed, including mask safety, unknown-device exclusions,
+  installer round-trip/idempotence, boot supervision, status-FD preservation
+  and normal launcher execution when worker creation fails.
+
+These observations establish the receive latch-up mechanism. They do not
+identify every source of initial USB packet delay or recover already-lost
+samples. No claim of artifact-free listening or unlimited endurance is made.
+
+## Scope and safeguards
+
+`tools/usb_audio_fix.py` enables the recovery interrupt only for that measured
+kernel/module/controller combination, active ISO OUT with queued requests,
+and the expected register-mask value. Unknown configurations are untouched.
+It checks every 50 ms, so the driver may briefly mask recovery again during a
+host stream transition before the helper restores it. Empty endpoints are
+excluded to avoid an OUT-token interrupt storm. No PCM, endpoint-control, DMA,
+transfer-completion or USB-reset registers are written.
+
+This is a narrow userspace workaround using `/dev/mem`, not a replacement
+driver. It rechecks the mask before its aligned write but cannot acquire the
+kernel driver's spinlock. A vendor driver fix under that lock remains the
+preferred long-term solution. Descriptor-DMA issues, cable removal, host
+playback stopping and other kernel versions are outside this workaround.
+
+The helper changes no stock OS file, module, boot archive, gadget descriptor,
+sample format or channel layout. It never reconnects USB. Everything installed
+by its installer resides in writable launcher application storage.
+
+## Installation and removal
+
+Python 3 and its standard library are the only dependencies. No build,
+download, package installation or prebuilt binary is required. Review the
+version-specific scope above and run the checks before copying both source
+scripts together to the instrument's writable application storage:
+
+```sh
+python3 -m unittest test_usb_audio_fix -v
+sudo python3 tools/install_usb_audio_fix.py /media/internal/gr2-launcher
+```
+
+The installer recognizes the launcher's normal `launch.sh` entry, atomically
+installs the helper and changes that entry to exec the original launcher through
+the helper. It preserves permissions and is idempotent. Unrecognized launcher
+entries and symlinks are refused. It does not update firmware or modify the
+launcher source tree. Reinstall this optional integration after a launcher
+update that replaces `launch.sh`.
+
+On the next launcher start, a worker stays in its process group, closes its
+copy of the boot-status descriptor and exits when its launcher parent dies.
+The original launcher is exec'd with its PID, arguments, inherited descriptors
+and signal behavior preserved. Worker startup failure allows normal launcher
+startup. Read-only list/check and preview commands skip the worker. The fix
+does not continue into a stock-synth session after the launcher exits.
+
+For an already-running launcher, a foreground live-session worker can be run
+with `--until-pid LAUNCHER_PID`; it exits when that specific process exits.
+This does not require restarting a running application. A file lock excludes
+duplicate workers and allows a brief lock handoff when a launcher exits.
+
+Remove the startup integration with:
+
+```sh
+sudo python3 tools/install_usb_audio_fix.py --remove /media/internal/gr2-launcher
+```
+
+Stop any current live-session worker separately, or exit the launcher. Removing
+the wrapper restores its original entry exactly; the inactive helper source
+may remain in application storage. An already-enabled recovery bit is left
+alone until the driver reinitializes it; removal does not reset or reconnect
+USB merely to restore a register. Saved audio and application preferences are
+never touched by installation/removal.
