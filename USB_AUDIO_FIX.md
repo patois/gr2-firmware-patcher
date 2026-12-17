@@ -118,3 +118,29 @@ may remain in application storage. An already-enabled recovery bit is left
 alone until the driver reinitializes it; removal does not reset or reconnect
 USB merely to restore a register. Saved audio and application preferences are
 never touched by installation/removal.
+
+
+## Physical receive recovery follow-up — 2026-12-17
+
+A running launcher session had no recovery worker despite the normal startup
+wrapper still being installed. Deck 1 selected LIVE USB correctly, but ALSA
+reported RUNNING with both receive pointers at zero and queued USB requests.
+The measured kernel/module combination remained supported and DOEPMSK was
+0x0f. Starting the installed helper for that launcher's lifetime enabled 0x1f,
+but this instance still received zero frames during a known active Mac producer.
+The helper alone must not be described as recovering every stalled state.
+
+A controlled volatile USB-C gadget unbind/rebind, with the helper active,
+restored reception without restarting Cutglass or clearing its history. Capture
+recorded one recovery, no capture xrun, and progressed from 90,528 to 764,688
+frames across seven two-second sample intervals. Main and USB-A cue added zero
+xruns. Both Mac default audio-output selections were preserved by device UID.
+Two further producer stop/start trials each advanced about 144,800 frames over
+three-second samples with the same capture session and no added recovery/xrun.
+The test producer was stopped afterward; an idle host then correctly leaves
+input waiting until another producer sends audio. Deck transport, mix, saved
+data, OS/driver files and gadget descriptors were not changed. The live-session
+worker remains tied to the existing launcher; normal startup integration is
+still present. This finite recovery does not establish sustained receiver
+reliability, identify why the initial state persisted, or add an automatic
+USB-reconnect policy to the helper.
