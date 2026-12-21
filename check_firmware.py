@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only GR-2 firmware identity gate for the future update patcher.
+"""Read-only GR-2 firmware identity gate and file comparison.
 
 Usage: python3 check_firmware.py gr2_fw_1.8.4-b214c0dd.zip
 Exit 0: payload matches GR-2 model and startup-layout heuristics.
@@ -181,12 +181,51 @@ def inspect_firmware(path):
     }
 
 
+def file_hashes(report):
+    return {name: entry["sha256"] for name, entry in report["members"].items()}
+
+
+def compare_firmware(report, reference=None):
+    """Compare original file contents only, independently of admission checks."""
+    if reference is None:
+        baseline = json.loads(Path(__file__).with_name("baseline.json").read_text())
+    else:
+        previous = inspect_firmware(reference)
+        baseline = dict(filename=Path(reference).name, input_sha256=previous["input_sha256"],
+                        files=file_hashes(previous))
+    old, new = baseline["files"], file_hashes(report)
+    changes = {
+        "added": sorted(new.keys() - old.keys()),
+        "removed": sorted(old.keys() - new.keys()),
+        "modified": sorted(k for k in old.keys() & new.keys() if old[k] != new[k]),
+    }
+    changed = set().union(*changes.values())
+    groups = {
+        "startup": lambda p: p in ("runrs", "config/etc/rc.local", "config/etc/spla.sh"),
+        "services": lambda p: "/systemd/" in p or p.endswith(".service"),
+        "audio_usb": lambda p: p.startswith(("config/root/config", "config/root/remove_gadget"))
+                     or any(word in p.lower() for word in ("audio", "usb", "alsa", "midi")),
+        "boot": lambda p: p.startswith("config/boot/"),
+        "engine": lambda p: p == "ursengine",
+    }
+    return {
+        "reference": baseline["filename"],
+        "reference_sha256": baseline["input_sha256"],
+        "changes": changes,
+        "affected_groups": {group: sorted(p for p in changed if matches(p))
+                            for group, matches in groups.items()},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("firmware", type=Path)
+    parser.add_argument("--compare", type=Path, help="reference firmware archive (default 1.8.4 manifest)")
     args = parser.parse_args()
     try:
-        print(json.dumps(inspect_firmware(args.firmware), indent=2))
+        report = inspect_firmware(args.firmware)
+        report["comparison"] = compare_firmware(report, args.compare)
+        print(json.dumps(report, indent=2))
     except (OSError, ValueError, configparser.Error, tarfile.TarError,
             zipfile.BadZipFile, EOFError) as error:
         parser.exit(1, f"REFUSED: {error}\n")

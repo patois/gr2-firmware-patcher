@@ -5,22 +5,19 @@ import tempfile
 import unittest
 import zipfile
 
-from check_firmware import UnsupportedFirmware, inspect_firmware
+from check_firmware import UnsupportedFirmware, compare_firmware, inspect_firmware
+from firmware_fixtures import ROOT, VENDOR_ZIPS, RELEASE_190, synthetic_update
 
 
-ROOT = Path(__file__).resolve().parent
-REFERENCE = ROOT / "gr2_fw_1.8.4-b214c0dd.zip"
-
-
-@unittest.skipUnless(REFERENCE.is_file(), 'Optional local vendor reference fixture not present')
 class FirmwareIdentityTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
+        self.reference = synthetic_update(Path(self.tmp.name))
         self.output = Path(self.tmp.name) / "gr2_fw_1.8.4-b214c0dd.zip"
 
     def rebuild(self, change=None, extra=None):
-        with zipfile.ZipFile(REFERENCE) as archive:
+        with zipfile.ZipFile(self.reference) as archive:
             inner = archive.namelist()[0]
             payload = archive.read(inner)
         rebuilt = io.BytesIO()
@@ -41,16 +38,34 @@ class FirmwareIdentityTests(unittest.TestCase):
     def test_all_supplied_gr2_archives(self):
         # Fixed test fixtures, not a discovery/acceptance list for the tool.
         # Adding a new or patched update beside the source must not break tests.
-        references = [ROOT / name for name in (
-            'gr2_fw_1.8.2-d781eb47.zip', 'gr2_fw_1.8.3-f68b9695.zip',
-            'gr2_fw_1.8.4-b214c0dd.zip', 'gr2_fw_1.8.2-d781eb47.tar')
-            if (ROOT / name).is_file()]
-        self.assertTrue(references)
-        for path in references:
+        references = (*VENDOR_ZIPS, ROOT / 'gr2_fw_1.8.2-d781eb47.tar')
+        for path in (self.reference, *references):
+            if not path.is_file():
+                continue
             with self.subTest(path=path.name):
                 result = inspect_firmware(path)
+                if path == RELEASE_190:
+                    self.assertEqual(compare_firmware(result)["changes"],
+                                     {"added": [], "removed": [], "modified": ["ursengine"]})
                 self.assertEqual(result["model"], "GR-2")
                 self.assertEqual(result["assessment"], "matches heuristics")
+
+    def test_comparison_tracks_changes_by_area(self):
+        report = inspect_firmware(self.reference)
+        members = report["members"]
+        boot = "config/boot/firmware/config.txt"
+        service = "config/etc/systemd/system/rs.service"
+        del members[boot]
+        members["config/root/config-audio.sh"] = {"sha256": "new"}
+        for name in ("runrs", service):
+            members[name]["sha256"] = "changed"
+        result = compare_firmware(report, self.reference)
+        self.assertEqual(result["changes"], {
+            "added": ["config/root/config-audio.sh"], "removed": [boot],
+            "modified": [service, "runrs"]})
+        self.assertEqual(result["affected_groups"], {
+            "startup": ["runrs"], "services": [service], "boot": [boot],
+            "audio_usb": ["config/root/config-audio.sh"], "engine": []})
 
     def test_repack_preserves_identity(self):
         self.assertEqual(inspect_firmware(self.rebuild())["model"], "GR-2")

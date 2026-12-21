@@ -20,7 +20,7 @@ import tarfile
 import tempfile
 import zipfile
 
-from check_firmware import bounded_read, inspect_firmware, sha256, UnsupportedFirmware
+from check_firmware import bounded_read, compare_firmware, inspect_firmware, sha256, UnsupportedFirmware
 
 
 ROOT = Path(__file__).resolve().parent
@@ -80,7 +80,7 @@ def metadata(member, modified=False):
     return values
 
 
-def verify_patch(source, result, hook):
+def verify_patch(source, result, hook, *, reference=None):
     original = inspect_firmware(source)
     modified = inspect_firmware(result)
     left = {m.name.rstrip('/'): (m, data) for m, data in archive_members(source)}
@@ -109,6 +109,7 @@ def verify_patch(source, result, hook):
     compile(hook, HOOK_NAME, 'exec')
     return {
         'input_sha256': original['input_sha256'],
+        'comparison': compare_firmware(original, reference),
         'output_sha256': modified['input_sha256'],
         'model_assessment': modified['assessment'],
         'changed_vendor_members': ['runrs'],
@@ -121,7 +122,7 @@ def verify_patch(source, result, hook):
     }
 
 
-def build(source, output_dir, test_evidence=None):
+def build(source, output_dir, test_evidence=None, *, reference=None):
     source, output_dir = Path(source), Path(output_dir)
     inspect_firmware(source)  # Heuristics and archive safety, never a hash allowlist.
     # Version is retained for vendor-compatible output naming, not used to admit
@@ -177,7 +178,7 @@ def build(source, output_dir, test_evidence=None):
         with zipfile.ZipFile(staged, 'w', compression=zipfile.ZIP_STORED) as archive:
             info = zipfile.ZipInfo(basename + '.tgz', date_time=(1980, 1, 1, 0, 0, 0))
             archive.writestr(info, compressed.getvalue())
-        report = verify_patch(source, staged, hook)
+        report = verify_patch(source, staged, hook, reference=reference)
         report['automated_tests'] = test_evidence or {'status': 'not run by library build()'}
         staged_report = temporary / report_path.name
         staged_report.write_text(json.dumps(report, indent=2) + '\n')
@@ -204,11 +205,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('--output-dir', type=Path, default=Path('dist'))
+    parser.add_argument("--compare", type=Path, help="reference firmware archive (default 1.8.4 manifest)")
     args = parser.parse_args()
     try:
         test_evidence = run_tests()
-        output, report = build(args.source, args.output_dir, test_evidence)
-    except (OSError, ValueError, configparser.Error, tarfile.TarError, zipfile.BadZipFile,
+        output, report = build(args.source, args.output_dir, test_evidence, reference=args.compare)
+    except (OSError, ValueError, configparser.Error, tarfile.TarError, zipfile.BadZipFile, EOFError,
             subprocess.SubprocessError) as error:
         parser.exit(1, 'REFUSED: ' + str(error) + '\n')
     print(output)

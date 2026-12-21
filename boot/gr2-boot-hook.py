@@ -148,6 +148,10 @@ def group_exists(child):
         return True
     except ProcessLookupError:
         return False
+    except PermissionError:
+        # macOS can deny a probe while orphaned descendants are exiting.
+        # Keep waiting within the grace period and allow escalation.
+        return True
 
 
 def stop_group(child, settings):
@@ -159,13 +163,17 @@ def stop_group(child, settings):
             os.killpg(child.pid, sig)
         except ProcessLookupError:
             break
+        except PermissionError as error:
+            log(f'Cannot send {sig.name} to launcher group {child.pid}: {error}')
         deadline = time.monotonic() + grace
-        while group_exists(child) and time.monotonic() < deadline:
+        while group_exists(child):
+            if time.monotonic() >= deadline:
+                break
             time.sleep(0.02)
-        if not group_exists(child):
-            break
-    if child.poll() is None:
-        log('Child did not exit after SIGKILL; OS/device recovery may be required')
+        else:
+            return
+    else:
+        log('Could not confirm launcher group exit after SIGKILL')
 
 
 def supervise(directory, settings, stopped=lambda: False):

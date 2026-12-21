@@ -3,7 +3,7 @@ import argparse,hashlib,io,json,tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DIRECTORIES={'tools', 'boot', 'analysis'}
-ROOTFILES={'README.txt', 'PUBLICATION_STATUS.txt', 'check_firmware.py', 'patch_firmware.py', '.gitignore', 'test_boot_hook.py', 'test_check_firmware.py', 'test_patch_firmware.py', 'test_usb_audio_fix.py', 'USB_AUDIO_FIX.md', 'LAUNCHER_INTERFACE.txt'}
+ROOTFILES={'firmware_fixtures.py', 'baseline.json', 'README.txt', 'PUBLICATION_STATUS.txt', 'check_firmware.py', 'patch_firmware.py', '.gitignore', 'test_boot_hook.py', 'test_check_firmware.py', 'test_patch_firmware.py', 'test_usb_audio_fix.py', 'USB_AUDIO_FIX.md', 'LAUNCHER_INTERFACE.txt'}
 SUFFIXES={'.py','.sh','.h','.cpp','.c','.json','.txt','.md','.xml','.conf','.ini'}
 def export(output):
  if output.exists():raise ValueError('Output already exists: '+str(output))

@@ -1,25 +1,24 @@
 from pathlib import Path
 import io
+import json
 import tarfile
 import tempfile
 import unittest
 
 from check_firmware import UnsupportedFirmware
 from patch_firmware import ROOT, HOOK_BLOCK, HOOK_NAME, archive_members, build, inject, verify_patch
+from firmware_fixtures import VENDOR_ZIPS, synthetic_update
 
 
-@unittest.skipUnless((ROOT/'gr2_fw_1.8.4-b214c0dd.zip').is_file(),
-                     'Optional local vendor reference fixture not present')
 class FirmwarePatchTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.output = Path(self.tmp.name)
+        self.reference = synthetic_update(self.output)
 
     def test_supplied_updates_build_and_preserve_vendor_content(self):
-        for name in ('gr2_fw_1.8.2-d781eb47.zip', 'gr2_fw_1.8.3-f68b9695.zip',
-                     'gr2_fw_1.8.4-b214c0dd.zip'):
-            source = ROOT/name
+        for source in (self.reference, *VENDOR_ZIPS):
             if not source.is_file():
                 continue
             with self.subTest(source=source.name):
@@ -33,8 +32,13 @@ class FirmwarePatchTests(unittest.TestCase):
                 self.assertIn(HOOK_NAME, content)
                 self.assertEqual(content['runrs'].count(HOOK_BLOCK), 1)
 
+    def test_comparison_uses_unpatched_input(self):
+        _, report = build(self.reference, self.output/'comparison', reference=self.reference)
+        self.assertEqual(json.loads(report.read_text())['comparison']['changes'],
+                         {'added': [], 'removed': [], 'modified': []})
+
     def test_repeated_builds_are_identical_and_do_not_overwrite(self):
-        source = ROOT/'gr2_fw_1.8.4-b214c0dd.zip'
+        source = self.reference
         first, _ = build(source, self.output/'first')
         second, _ = build(source, self.output/'second')
         self.assertEqual(first.read_bytes(), second.read_bytes())
@@ -46,7 +50,7 @@ class FirmwarePatchTests(unittest.TestCase):
         # filename parsing. Its changed engine is never executed or published.
         future = self.output/'gr2_fw_99.42.7-12345678.tgz'
         with tarfile.open(future, 'w:gz') as archive:
-            for member, data in archive_members(ROOT/'gr2_fw_1.8.4-b214c0dd.zip'):
+            for member, data in archive_members(self.reference):
                 if member.name == 'ursengine':
                     data += b'synthetic unfamiliar build for patcher test'
                 elif member.name == 'runrs':
@@ -61,17 +65,17 @@ class FirmwarePatchTests(unittest.TestCase):
         self.assertTrue(report['untouched_vendor_content_and_metadata_verified'])
 
     def test_double_injection_is_refused(self):
-        original = dict((m.name, d) for m, d in archive_members(ROOT/'gr2_fw_1.8.4-b214c0dd.zip'))['runrs']
+        original = dict((m.name, d) for m, d in archive_members(self.reference))['runrs']
         with self.assertRaisesRegex(UnsupportedFirmware, 'already present'):
             inject(inject(original))
 
     def test_multiple_anchors_are_refused(self):
-        original = dict((m.name, d) for m, d in archive_members(ROOT/'gr2_fw_1.8.4-b214c0dd.zip'))['runrs']
+        original = dict((m.name, d) for m, d in archive_members(self.reference))['runrs']
         with self.assertRaisesRegex(UnsupportedFirmware, 'unambiguous'):
             inject(original + b'\nuntil false; do\nbreak\ndone\n')
 
     def test_original_script_survives_exactly_when_hook_is_removed(self):
-        original = dict((m.name, d) for m, d in archive_members(ROOT/'gr2_fw_1.8.4-b214c0dd.zip'))['runrs']
+        original = dict((m.name, d) for m, d in archive_members(self.reference))['runrs']
         self.assertEqual(inject(original).replace(HOOK_BLOCK, b''), original)
 
 

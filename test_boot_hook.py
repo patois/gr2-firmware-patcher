@@ -7,6 +7,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import Mock, patch
 
 from patch_firmware import HOOK_BLOCK
 
@@ -193,6 +194,20 @@ class SupervisionTests(unittest.TestCase):
         self.run_launcher("trap 'printf cleaned > cleanup; exit 0' TERM\n"
                           'while :; do sleep .02; done\n')
         self.assertEqual((self.directory/'cleanup').read_text(), 'cleaned')
+
+    def test_denied_probe_does_not_prevent_escalation(self):
+        child = Mock(pid=1234)
+        self.settings.terminate_seconds = 0
+        with patch.object(hook.os, 'killpg', side_effect=[
+                None, PermissionError(), None, ProcessLookupError()]) as send:
+            hook.stop_group(child, self.settings)
+        send.assert_any_call(child.pid, hook.signal.SIGKILL)
+
+    def test_denied_signals_are_reported_and_bounded(self):
+        self.settings.terminate_seconds = self.settings.kill_seconds = 0
+        with patch.object(hook.os, 'killpg', side_effect=PermissionError()), patch.object(hook, 'log') as log:
+            hook.stop_group(Mock(pid=1234), self.settings)
+        log.assert_called_with('Could not confirm launcher group exit after SIGKILL')
 
     def test_children_left_by_exiting_entry_are_terminated(self):
         self.run_launcher('(sleep .5; printf leaked > orphan) &\nexit 0\n')

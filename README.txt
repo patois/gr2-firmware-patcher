@@ -118,13 +118,26 @@ stops startup without launching the synth. See LAUNCHER_INTERFACE.txt for the
 complete launcher contract and recovery details.
 
 Inspect an update:
-  python3 check_firmware.py gr2_fw_1.8.4-b214c0dd.zip
+  python3 check_firmware.py gr2_fw_1.9.0-e2edb3df.zip
+
+Both commands (check_firmware.py and patch_firmware.py) report changes in
+the original input relative to the 1.8.4 file hashes in baseline.json.
+Use --compare with either command to select another original archive.
+
+  python3 check_firmware.py gr2_fw_1.9.0-e2edb3df.zip --compare gr2_fw_1.8.4-b214c0dd.zip
+
+The comparison lists added, removed and modified regular files. It highlights
+startup, services, audio/USB, boot and engine paths by name. Groups may
+overlap or miss unfamiliar filenames, so review the full changes list.
+This compares file contents only. Patch verification separately checks
+preservation of vendor metadata. Differences never determine compatibility.
+An explicitly supplied reference must pass the same inspection as the input.
 
 Run checks:
   python3 -m unittest -v test_check_firmware test_boot_hook test_patch_firmware
 
 Build a modified update (runs the local checks before publishing):
-  python3 patch_firmware.py gr2_fw_1.8.4-b214c0dd.zip --output-dir dist
+  python3 patch_firmware.py gr2_fw_1.9.0-e2edb3df.zip --output-dir dist
 
 Generic use with another release:
   python3 patch_firmware.py /path/to/gr2_fw_VERSION-SUFFIX.zip --output-dir /path/to/output
@@ -141,10 +154,16 @@ The expected restart-loop anchor must be unique. Unsupported layouts, unsafe
 archive members, existing hook injections, or preservation-check failures
 cause refusal rather than a guessed patch.
 
-Tests cover the supplied 1.8.2/1.8.3/1.8.4 archives plus a synthetic unfamiliar
-release with a different version, engine hash and startup-script hash. This
-proves that acceptance is not tied to those reference releases; it does not
-promise compatibility with arbitrary future boot-script redesigns.
+The core tests generate a minimal synthetic update and exercise a future
+release with different engine and startup content. No vendor files are
+required. Place original 1.8.2, 1.8.3, 1.8.4 or 1.9.0 ZIPs beside the scripts
+to include those releases independently in inspection and repacking tests.
+The fixture names in firmware_fixtures.py only select optional tests.
+
+Host validation of the 1.9.0 ZIP from the Tasty Chips GR-2 support page
+(SHA-256 53ba6b421ce13fe23dfffac5db5cbb654c72a272d3a1e3fab4b9fcfd66de962b)
+found only ursengine changed from 1.8.4. Repacking preserved the engine and
+all other untouched files. Installation and boot on hardware remain unverified.
 
 The output name retains the source firmware version and gets a new hexadecimal
 suffix derived from the payload. This is a naming convention, not a version
