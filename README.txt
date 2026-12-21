@@ -163,7 +163,13 @@ The fixture names in firmware_fixtures.py only select optional tests.
 Host validation of the 1.9.0 ZIP from the Tasty Chips GR-2 support page
 (SHA-256 53ba6b421ce13fe23dfffac5db5cbb654c72a272d3a1e3fab4b9fcfd66de962b)
 found only ursengine changed from 1.8.4. Repacking preserved the engine and
-all other untouched files. Installation and boot on hardware remain unverified.
+all other untouched files.
+
+On 2026-12-21 the owner confirmed installation of gr2_fw_1.9.0-d6fc52dc.zip
+and launcher operation on the physical GR-2. The installed ursengine, runrs
+and boot hook matched the build by SHA-256. The boot journal showed launcher
+readiness followed by startup of the stock 1.9.0 engine. This check covered
+startup and handoff only. Audio and individual apps were not retested.
 
 The output name retains the source firmware version and gets a new hexadecimal
 suffix derived from the payload. This is a naming convention, not a version
