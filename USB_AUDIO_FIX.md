@@ -1,6 +1,6 @@
 # USB audio receive stall: runtime workaround
 
-Status, 2026-12-15: root cause reproduced on the physical GR-2; runtime
+Status, 2026-12-21: root cause reproduced on the physical GR-2; runtime
 workaround implemented, installed and checked as described below. This
 maintenance component is separate from firmware repacking.
 
@@ -94,12 +94,21 @@ entries and symlinks are refused. It does not update firmware or modify the
 launcher source tree. Reinstall this optional integration after a launcher
 update that replaces `launch.sh`.
 
-On the next launcher start, a worker stays in its process group, closes its
-copy of the boot-status descriptor and exits when its launcher parent dies.
-The original launcher is exec'd with its PID, arguments, inherited descriptors
-and signal behavior preserved. Worker startup failure allows normal launcher
-startup. Read-only list/check and preview commands skip the worker. The fix
-does not continue into a stock-synth session after the launcher exits.
+For persistent recovery across app launches, update both the helper and the
+launcher. Check for gr2launcher/usb_recovery.py before reinstalling the wrapper.
+The earlier launcher signals every other process in its group at menu exit.
+This also terminates the legacy forked worker when selecting an app. The
+legacy startup path remains available for older installations but cannot
+guarantee protection inside apps.
+
+On supported hardware the wrapper sets GR2_USB_RECOVERY=1 for the supervisor
+and execs the launcher with its original PID, arguments and boot status pipe.
+The supervisor consumes the flag before spawning children and starts one
+worker with --until-pid. The worker stays in the launcher process group with
+no boot status descriptor. Menu and app cleanup exempt only this live child.
+The supervisor reaps and retries failed workers in both loops with delays
+from 1 to 30 seconds. Shutdown stops the worker before final group cleanup.
+Check, list, preview and UI-only commands do not start a worker.
 
 For an already-running launcher, a foreground live-session worker can be run
 with `--until-pid LAUNCHER_PID`; it exits when that specific process exits.
@@ -144,3 +153,21 @@ worker remains tied to the existing launcher; normal startup integration is
 still present. This finite recovery does not establish sustained receiver
 reliability, identify why the initial state persisted, or add an automatic
 USB-reconnect policy to the helper.
+
+Physical test on 2026-12-21 with GR-2 firmware 1.9.0
+--------------------------------------------------
+The USB capture pointer stopped at 5,347,968 with two queued requests and
+the endpoint disabled. Starting the live-session helper restored the same PCM
+to 5,437,056 frames after two seconds. With the updated launcher and helper,
+a forced worker exit during Cutglass capture caused a replacement to take
+the lock without a PCM restart. The replacement survived return to the menu
+and reopening Cutglass. The register mask returned to 0x1f on the new stream.
+This checks launcher lifecycle and reception. It cannot establish that every
+host disconnect or future receive stall will recover.
+
+During two 88-second observation windows after reopening, the USB hardware
+pointer advanced at every half-second sample, reaching 9,239,568 frames.
+Deck 2 reported held motion in both directions and resumed forward playback.
+Cutglass reported zero capture stalls and zero xruns. Both saved deck WAV
+checksums matched their pre-install values. These measurements do not
+establish audible quality or indefinite operation.

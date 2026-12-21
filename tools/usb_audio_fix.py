@@ -126,8 +126,14 @@ def main():
         entry = args.launcher.resolve()
         if not entry.is_file():
             p.error('launcher entry is missing')
+        os.environ.pop("GR2_USB_RECOVERY", None)
         if not any(arg in ('--check', '--list', '--preview', '--demo-app', '--ui-fd')
                    for arg in rest) and affected():
+            # New launchers supervise the worker across menu and app cleanup.
+            # Older launchers still need the original fork/exec protocol.
+            if (entry.parent/'gr2launcher/usb_recovery.py').is_file():
+                os.environ['GR2_USB_RECOVERY'] = '1'
+                return os.execv(sys.executable, [sys.executable, '-I', str(entry), *rest])
             parent = os.getpid()
             try:
                 pid = os.fork()

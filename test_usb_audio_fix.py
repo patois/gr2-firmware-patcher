@@ -111,6 +111,21 @@ class USBFix(unittest.TestCase):
                 if write is not None:
                     os.close(write)
 
+    def test_capable_launcher_owns_worker_without_fork(self):
+        with tempfile.TemporaryDirectory() as d:
+            target = Path(d)/'launcher.py'
+            target.touch()
+            (target.parent/'gr2launcher').mkdir()
+            (target.parent/'gr2launcher/usb_recovery.py').touch()
+            with mock.patch.dict(os.environ, {}), mock.patch.object(fix, 'affected', return_value=True), \
+                    mock.patch.object(os, 'fork') as fork, mock.patch.object(os, 'execv') as execute:
+                for extra in ([], ['--check'], ['--ui-fd', '7']):
+                    with mock.patch.object(sys, 'argv', ['helper', '--launcher', str(target), *extra]):
+                        fix.main()
+                        self.assertEqual(os.environ.get('GR2_USB_RECOVERY'), None if extra else '1')
+                fork.assert_not_called()
+                self.assertEqual(execute.call_count, 3)
+
     def test_worker_creation_failure_still_executes_launcher(self):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d)/'launcher.py'
