@@ -1,5 +1,5 @@
-GR-2 firmware patcher and boot hook
-==================================
+GR-2 Firmware Patcher
+=====================
 
 Unofficial software — not supported by Tasty Chips
 
