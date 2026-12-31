@@ -8,6 +8,23 @@ endorsed by, or supported by Tasty Chips. For installation help, bug reports,
 and support, please contact this project’s maintainers rather than Tasty Chips.
 Use it at your own risk.
 
+Guided setup
+------------
+
+Download the setup archive for your desktop from
+https://github.com/patois/gr2-firmware-patcher/releases/tag/v0.1.0-beta.1
+
+Extract the archive for your computer and open GR-2 Firmware Patcher Setup.
+Your browser will open a local guide. Choose a parent folder on your
+computer. Setup verifies and extracts the tool into a new gr2-firmware-
+patcher folder. Open its README.txt for usage. Running the patcher still
+requires Python 3.11+ on Linux or macOS and your own supported firmware.
+Setup never patches or flashes firmware.
+
+macOS builds are ad hoc signed and Windows builds are unsigned. If your
+system blocks setup, use the manual instructions below.
+The release includes setup source and SHA-256 checksums.
+
 Host requirements for building
 ------------------------------
 
